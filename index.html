@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayByDay - Daily To-Do List</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DayByDay</h1>
+            <p id="current-date"></p>
+        </header>
+
+        <main>
+            <div class="add-task-section">
+                <input type="text" id="new-task-input" placeholder="Add a new task for today..." maxlength="100">
+                <button id="add-task-btn">Add Task</button>
+            </div>
+
+            <div class="tasks-container">
+                <div class="tasks-header">
+                    <h2>Today's Tasks</h2>
+                    <span id="task-counter">0 tasks</span>
+                </div>
+                <ul id="task-list" class="task-list">
+                    <!-- Tasks will be dynamically added here -->
+                </ul>
+                <div id="empty-state" class="empty-state">
+                    <p>No tasks for today. Add one above to get started!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
