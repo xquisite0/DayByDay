@@ -12,15 +12,12 @@ class DayByDayApp {
 
     initializeElements() {
         this.newTaskInput = document.getElementById('new-task-input');
-        this.addTaskBtn = document.getElementById('add-task-btn');
         this.taskList = document.getElementById('task-list');
-        this.taskCounter = document.getElementById('task-counter');
         this.emptyState = document.getElementById('empty-state');
         this.currentDate = document.getElementById('current-date');
     }
 
     bindEvents() {
-        this.addTaskBtn.addEventListener('click', () => this.addTask());
         this.newTaskInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') this.addTask();
         });
@@ -29,10 +26,9 @@ class DayByDayApp {
     updateCurrentDate() {
         const today = new Date();
         const options = { 
-            weekday: 'long', 
-            year: 'numeric', 
             month: 'long', 
-            day: 'numeric' 
+            day: 'numeric',
+            year: 'numeric'
         };
         this.currentDate.textContent = today.toLocaleDateString('en-US', options);
     }
@@ -94,7 +90,6 @@ class DayByDayApp {
         
         if (this.tasks.length === 0) {
             this.emptyState.style.display = 'block';
-            this.updateTaskCounter();
             return;
         }
 
@@ -104,20 +99,16 @@ class DayByDayApp {
             const taskElement = this.createTaskElement(task);
             this.taskList.appendChild(taskElement);
         });
-
-        this.updateTaskCounter();
     }
 
     createTaskElement(task) {
-        const li = document.createElement('li');
-        li.className = `task-item ${task.completed ? 'completed' : ''}`;
+        const div = document.createElement('div');
+        div.className = `task-line ${task.completed ? 'completed' : ''}`;
 
-        const checkbox = document.createElement('div');
-        checkbox.className = `task-checkbox ${task.completed ? 'checked' : ''}`;
-        checkbox.addEventListener('click', () => this.toggleTask(task.id));
-
-        const content = document.createElement('div');
-        content.className = 'task-content';
+        const bullet = document.createElement('div');
+        bullet.className = `task-bullet ${task.completed ? 'completed' : ''}`;
+        bullet.textContent = task.completed ? '✓' : '○';
+        bullet.addEventListener('click', () => this.toggleTask(task.id));
 
         const taskText = document.createElement('div');
         taskText.className = `task-text ${task.completed ? 'completed' : ''}`;
@@ -138,7 +129,8 @@ class DayByDayApp {
                 this.saveEditTask(task.id, input.value);
             });
 
-            content.appendChild(input);
+            div.appendChild(bullet);
+            div.appendChild(input);
             
             setTimeout(() => {
                 input.focus();
@@ -147,64 +139,31 @@ class DayByDayApp {
         } else {
             taskText.textContent = task.text;
             taskText.addEventListener('dblclick', () => this.startEditTask(task.id));
-            content.appendChild(taskText);
-        }
 
-        const actions = document.createElement('div');
-        actions.className = 'task-actions';
+            const actions = document.createElement('div');
+            actions.className = 'task-actions';
 
-        if (this.editingTaskId === task.id) {
-            const saveBtn = document.createElement('button');
-            saveBtn.textContent = 'Save';
-            saveBtn.className = 'task-btn save-btn';
-            saveBtn.addEventListener('click', () => {
-                const input = content.querySelector('input');
-                this.saveEditTask(task.id, input.value);
-            });
-
-            const cancelBtn = document.createElement('button');
-            cancelBtn.textContent = 'Cancel';
-            cancelBtn.className = 'task-btn cancel-btn';
-            cancelBtn.addEventListener('click', () => this.cancelEditTask());
-
-            actions.appendChild(saveBtn);
-            actions.appendChild(cancelBtn);
-        } else {
             const editBtn = document.createElement('button');
-            editBtn.textContent = 'Edit';
+            editBtn.textContent = 'edit';
             editBtn.className = 'task-btn edit-btn';
             editBtn.addEventListener('click', () => this.startEditTask(task.id));
 
             const deleteBtn = document.createElement('button');
-            deleteBtn.textContent = 'Delete';
+            deleteBtn.textContent = 'delete';
             deleteBtn.className = 'task-btn delete-btn';
-            deleteBtn.addEventListener('click', () => {
-                if (confirm('Are you sure you want to delete this task?')) {
-                    this.deleteTask(task.id);
-                }
-            });
+            deleteBtn.addEventListener('click', () => this.deleteTask(task.id));
 
             actions.appendChild(editBtn);
             actions.appendChild(deleteBtn);
+
+            div.appendChild(bullet);
+            div.appendChild(taskText);
+            div.appendChild(actions);
         }
 
-        li.appendChild(checkbox);
-        li.appendChild(content);
-        li.appendChild(actions);
-
-        return li;
+        return div;
     }
 
-    updateTaskCounter() {
-        const totalTasks = this.tasks.length;
-        const completedTasks = this.tasks.filter(t => t.completed).length;
-        
-        if (totalTasks === 0) {
-            this.taskCounter.textContent = '0 tasks';
-        } else {
-            this.taskCounter.textContent = `${completedTasks}/${totalTasks} completed`;
-        }
-    }
 
     saveTasks() {
         localStorage.setItem('dayByDayTasks', JSON.stringify(this.tasks));
