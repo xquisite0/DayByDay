@@ -13,10 +13,18 @@
     <div class="notebook">
         <div class="notebook-header">
             <div class="date-line">
+                <button id="prev-date" class="date-nav-btn">‹</button>
                 <span id="current-date"></span>
+                <button id="next-date" class="date-nav-btn">›</button>
             </div>
             <div class="title-line">
                 <span class="notebook-title">Today</span>
+                <span class="view-indicator">(click to switch)</span>
+            </div>
+            <div class="data-controls">
+                <button id="export-btn" class="data-btn">Export</button>
+                <input type="file" id="import-input" accept=".json" style="display: none;">
+                <button id="import-btn" class="data-btn">Import</button>
             </div>
         </div>
 

@@ -31,12 +31,81 @@ body {
     color: #718096;
     margin-bottom: 8px;
     font-weight: 300;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.date-nav-btn {
+    background: none;
+    border: none;
+    color: #a0aec0;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 3px;
+    transition: all 0.15s ease;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.date-nav-btn:hover:not(:disabled) {
+    color: #4a5568;
+    background: #f7fafc;
+}
+
+.date-nav-btn:disabled {
+    color: #e2e8f0;
+    cursor: not-allowed;
 }
 
 .title-line {
     font-size: 1.5rem;
     font-weight: 300;
     color: #2d3748;
+}
+
+.notebook-title {
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.notebook-title:hover {
+    color: #4a5568;
+}
+
+.view-indicator {
+    font-size: 0.75rem;
+    color: #a0aec0;
+    font-weight: 300;
+    margin-left: 8px;
+    font-style: italic;
+}
+
+.data-controls {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.data-btn {
+    background: none;
+    border: 1px solid #e2e8f0;
+    color: #718096;
+    font-size: 0.75rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 3px;
+    transition: all 0.15s ease;
+    font-weight: 400;
+    font-family: inherit;
+}
+
+.data-btn:hover {
+    color: #4a5568;
+    background: #f7fafc;
+    border-color: #cbd5e0;
 }
 
 .notebook-content {
@@ -217,4 +286,37 @@ body {
     .task-actions {
         opacity: 1;
     }
+}
+
+.habit-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.habit-notes {
+    border: none;
+    outline: none;
+    background: #f8f9fa;
+    font-size: 0.875rem;
+    color: #718096;
+    font-family: inherit;
+    font-weight: 300;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-style: italic;
+    transition: background-color 0.15s ease;
+}
+
+.habit-notes:focus {
+    background: #e2e8f0;
+}
+
+.habit-notes::placeholder {
+    color: #a0aec0;
+}
+
+.habit-line .task-text {
+    margin-bottom: 4px;
 }
